@@ -1,0 +1,163 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+// Кольорова схема одного стану сенсора
+@mixin sensor-state($color, $background) {
+  border-left-color: $color;
+
+  .sensor-card__badge {
+    color: $color;
+    background: $background;
+  }
+
+  .sensor-card__value {
+    color: $color;
+  }
+}
+
+.sensor-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-md;
+
+  @include m.respond-to(v.$bp-tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.sensor-filters {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-md;
+  margin-bottom: v.$space-lg;
+  padding: v.$space-md;
+  background: v.$color-soft;
+  border: v.$border;
+
+  @include m.respond-to(v.$bp-tablet) {
+    flex-flow: row wrap;
+    align-items: flex-end;
+    column-gap: v.$space-xl;
+  }
+
+  &__field {
+    font-weight: 700;
+
+    @include m.respond-to(v.$bp-tablet) {
+      flex: 0 1 420px;
+    }
+  }
+
+  &__check {
+    display: flex;
+    align-items: center;
+    gap: v.$space-sm;
+    min-height: 46px;
+    cursor: pointer;
+  }
+
+  &__hint {
+    flex-basis: 100%;
+    font-size: 0.8rem;
+  }
+
+  select {
+    display: block;
+    width: 100%;
+    margin-top: v.$space-xs;
+    padding: 10px 12px;
+    background: v.$color-paper;
+    border: v.$border-thin;
+    border-radius: v.$radius;
+  }
+
+  input {
+    width: 22px;
+    height: 22px;
+    accent-color: v.$color-primary;
+  }
+}
+
+.sensor-card {
+  @include m.flex-column(v.$space-sm);
+  @include m.framed;
+  min-width: 0;
+  padding: v.$space-md v.$space-lg;
+  background: v.$color-paper;
+  border-left-width: 12px;
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: v.$space-sm;
+
+    h3 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+  }
+
+  &__badge {
+    padding: 2px 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border: v.$border-thin;
+
+    &::before {
+      content: "● ";
+    }
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: v.$space-md;
+
+    img {
+      flex: none;
+    }
+  }
+
+  &__row--level {
+    margin-top: v.$space-xs;
+    padding-top: v.$space-md;
+    border-top: v.$border-thin;
+  }
+
+  &__value {
+    font-size: 1.2rem;
+  }
+
+  &.normal,
+  &--normal,
+  &--active {
+    @include sensor-state(v.$color-success, v.$color-success-bg);
+  }
+
+  &.warning,
+  &--warning {
+    @include sensor-state(v.$color-warning, v.$color-warning-bg);
+  }
+
+  &.critical,
+  &--critical {
+    @include sensor-state(v.$color-danger, #ffdedb);
+  }
+
+  &--inactive {
+    @include sensor-state(#5f6673, #e6e8ec);
+  }
+}
+
+.sensors-message {
+  padding: v.$space-md;
+  background: v.$color-soft;
+  border: v.$border-thin;
+
+  &--error {
+    color: v.$color-danger;
+    background: v.$color-danger-bg;
+  }
+}

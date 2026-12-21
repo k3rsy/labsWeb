@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Акустична варта — моніторинг рівня шуму в місті">
+  <title>Акустична варта — моніторинг шуму</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./css/main.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+
+  <header class="head" id="top">
+    <div class="container head__inner">
+      <div class="head__brand">
+        <a class="head__name" href="#top">Акустична варта</a>
+        <p class="head__slogan">Тиша сьогодні — комфорт завтра</p>
+      </div>
+      <nav class="nav" aria-label="Головна навігація">
+        <a class="nav__link nav__link--on" href="#top">Головна</a>
+        <a class="nav__link" href="#monitoring">Моніторинг</a>
+        <a class="nav__link" href="#services">Послуги</a>
+        <a class="nav__link" href="#order">Замовити</a>
+        <a class="nav__link" href="#contacts">Контакти</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <div class="hero__text" id="company-description">
+        <h1>Професійний акустичний моніторинг</h1>
+        <p>Вимірюємо рівень шуму. Аналізуємо дані.</p>
+        <p>Допомагаємо створювати тихі та комфортні міста.</p>
+        <a class="btn" href="#order">Замовити дослідження</a>
+      </div>
+      <figure class="hero__image">
+        <img src="./assets/images/sensor-city.svg" width="800" height="500"
+             alt="Акустичний датчик на опорі на тлі міста">
+        <figcaption>Датчик шуму на міській опорі</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="monitoring">
+      <h2>Поточний моніторинг</h2>
+      <div class="monitoring-grid">
+        <article class="card stat">
+          <p class="stat__label">Об’єкт</p>
+          <p class="stat__value">ЖК «Зелений»</p>
+          <p class="stat__note">Львів, вул. Наукова, 12</p>
+        </article>
+        <article class="card stat stat--main">
+          <p class="stat__label">Середній рівень</p>
+          <p class="stat__value stat__value--big">54 дБ</p>
+          <p><span class="chip chip--ok">Норма</span></p>
+        </article>
+        <article class="card stat">
+          <p class="stat__label">Період вимірювань</p>
+          <p class="stat__value">08:00 – 18:00</p>
+          <p class="stat__note">Сьогодні</p>
+        </article>
+        <article class="card stat">
+          <p class="stat__label">Кількість точок</p>
+          <p class="stat__value">6</p>
+          <p class="stat__note">Активні датчики</p>
+        </article>
+        <article class="card stat">
+          <p class="stat__label">Статус</p>
+          <p class="stat__value">Вимірювання тривають</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="sensors">
+      <h2>Датчики мережі</h2>
+      <p class="section__lead" id="sensors-summary"></p>
+      <div class="sensor-list" id="sensors-list"></div>
+    </section>
+
+    <section class="section" id="services">
+      <h2>Напрями роботи</h2>
+      <div class="services-grid">
+        <article class="card service">
+          <h3>Житлові комплекси</h3>
+          <p>Моніторинг шуму у дворах та на прилеглих територіях.</p>
+        </article>
+        <article class="card service">
+          <h3>Офісні центри</h3>
+          <p>Аналіз акустичного комфорту в робочих зонах.</p>
+        </article>
+        <article class="card service">
+          <h3>Підприємства</h3>
+          <p>Вимірювання та оцінка виробничого шуму.</p>
+        </article>
+        <article class="card service">
+          <h3>Масові заходи</h3>
+          <p>Контроль рівня шуму на концертах і фестивалях.</p>
+        </article>
+      </div>
+    </section>
+
+    <aside class="section warning" aria-labelledby="warning-title">
+      <h2 id="warning-title"><span class="sensor-icon" aria-hidden="true"></span>Увага!</h2>
+      <p id="warning-text" class="warning__text">На точці №4 (вул. Центральна) зафіксовано підвищений рівень шуму — 72 дБ. Дані передано на додатковий аналіз.</p>
+    </aside>
+
+    <section class="section" id="log">
+      <h2>Останні вимірювання</h2>
+      <div class="table-wrapper" tabindex="0" role="region" aria-label="Таблиця останніх вимірювань">
+        <table class="log">
+          <thead>
+            <tr><th scope="col">Дата і час</th><th scope="col">Місце</th><th scope="col">Рівень шуму</th><th scope="col">Статус</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>12.11.2026 16:20</td><td>Вул. Центральна</td><td class="level level--high">72 дБ</td><td class="status status--bad">Перевищення</td></tr>
+            <tr><td>12.11.2026 13:45</td><td>ЖК «Зелений»</td><td class="level">54 дБ</td><td class="status status--ok">Норма</td></tr>
+            <tr><td>12.11.2026 11:10</td><td>Бізнес-центр «Парус»</td><td class="level">60 дБ</td><td class="status status--ok">Норма</td></tr>
+            <tr><td>11.11.2026 19:30</td><td>Міський парк</td><td class="level">48 дБ</td><td class="status status--ok">Норма</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="order">
+      <h2>Замовити дослідження</h2>
+      <p class="section__lead">Заповніть форму, і ми зв’яжемося з вами для уточнення деталей.</p>
+      <form class="form" action="#" method="post">
+        <div class="form__fields">
+          <div class="form__field">
+            <label for="name">Ім’я <span class="required">*</span></label>
+            <input type="text" id="name" name="name" placeholder="Ваше ім’я" autocomplete="name" required>
+          </div>
+          <div class="form__field">
+            <label for="email">Email <span class="required">*</span></label>
+            <input type="email" id="email" name="email" placeholder="example@email.com" autocomplete="email" required>
+          </div>
+          <div class="form__field">
+            <label for="type">Тип об’єкта <span class="required">*</span></label>
+            <select id="type" name="type" required>
+              <option value="">Оберіть тип</option>
+              <option>Житловий комплекс</option>
+              <option>Офісний центр</option>
+              <option>Підприємство</option>
+              <option>Масовий захід</option>
+            </select>
+          </div>
+          <div class="form__field">
+            <label for="period">Бажаний період <span class="required">*</span></label>
+            <input type="text" id="period" name="period" placeholder="дд.мм.рррр – дд.мм.рррр" required>
+          </div>
+        </div>
+        <div class="form__description">
+          <label for="task">Опис завдання</label>
+          <textarea id="task" name="task" placeholder="Опишіть ваше завдання…"></textarea>
+        </div>
+        <button class="btn form__submit" type="submit">Надіслати заявку</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="foot" id="contacts">
+    <div class="container foot__inner">
+      <div>
+        <p class="foot__title">Акустична варта</p>
+        <p>Тиша сьогодні — комфорт завтра</p>
+      </div>
+      <div class="foot__side">
+        <nav class="foot__nav" aria-label="Навігація у футері">
+          <a href="#top">Головна</a>
+          <a href="#monitoring">Моніторинг</a>
+          <a href="#services">Послуги</a>
+          <a href="#order">Замовити</a>
+        </nav>
+        <p>© 2026 Акустична варта. Всі права захищені.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

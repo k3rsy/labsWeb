@@ -1,0 +1,78 @@
+@use "variables" as v;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: v.$color-ink;
+  background: v.$color-paper;
+  font-family: v.$font-body;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: v.$font-heading;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  overflow-wrap: break-word;
+}
+
+// Плавна типографіка: clamp(min, preferred, max)
+h1 {
+  font-size: clamp(1.8rem, 6vw, 3.2rem);
+}
+
+h2 {
+  margin-bottom: v.$space-lg;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+h3 {
+  margin-bottom: v.$space-sm;
+  font-size: 1.2rem;
+}
+
+p {
+  margin: 0;
+  color: v.$color-text;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 3px solid v.$color-primary;
+    outline-offset: 2px;
+  }
+}
+
+figure {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
