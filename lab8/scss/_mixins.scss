@@ -1,0 +1,48 @@
+@use "variables" as v;
+
+// Mobile First: стилі від заданої ширини і більше
+@mixin respond-to($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+@mixin container {
+  width: min(100% - 32px, v.$container-max);
+  margin-inline: auto;
+}
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Вертикальний flex-стек
+@mixin flex-column($gap: v.$space-md) {
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+}
+
+// Сітка: 1 колонка -> $tablet колонок -> $desktop колонок
+@mixin responsive-grid($tablet, $desktop, $gap: v.$space-md) {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $gap;
+
+  @include respond-to(v.$bp-tablet) {
+    grid-template-columns: repeat($tablet, 1fr);
+  }
+
+  @include respond-to(v.$bp-desktop) {
+    grid-template-columns: repeat($desktop, 1fr);
+  }
+}
+
+// Рамка з жорсткою тінню — фірмовий прийом «технічного звіту»
+@mixin framed($shadow: v.$shadow-sm, $shadow-color: v.$color-ink) {
+  border: v.$border;
+  border-radius: v.$radius;
+  box-shadow: $shadow $shadow 0 $shadow-color;
+}

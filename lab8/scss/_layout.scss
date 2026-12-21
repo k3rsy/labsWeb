@@ -1,0 +1,90 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+.container {
+  @include m.container;
+}
+
+.section {
+  margin-top: v.$space-xxl;
+
+  &__lead {
+    margin: (-(v.$space-sm)) 0 v.$space-lg;
+  }
+}
+
+// Header — Flexbox: колонка на mobile, рядок від tablet
+.head {
+  border-bottom: v.$border;
+
+  &__inner {
+    @include m.flex-column(v.$space-md);
+    padding-block: v.$space-md;
+
+    @include m.respond-to(v.$bp-tablet) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+}
+
+// Hero — Grid: текст над зображенням, від tablet поруч
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-lg;
+  padding-top: v.$space-xl;
+
+  @include m.respond-to(v.$bp-tablet) {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: v.$space-xl;
+  }
+}
+
+// Моніторинг: 1 -> 2 -> 5 колонок
+.monitoring-grid {
+  @include m.responsive-grid(2, 5);
+}
+
+// Напрями роботи: 1 -> 2 -> 4 колонки
+.services-grid {
+  @include m.responsive-grid(2, 4);
+}
+
+// Footer — Flexbox
+.foot {
+  margin-top: v.$space-xxl;
+  padding-block: v.$space-lg;
+  color: v.$color-paper;
+  background: v.$color-ink;
+  border-top: 6px solid v.$color-accent;
+
+  &__inner {
+    @include m.flex-column(v.$space-lg);
+
+    @include m.respond-to(v.$bp-tablet) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  &__side {
+    @include m.flex-column(v.$space-md);
+
+    @include m.respond-to(v.$bp-tablet) {
+      align-items: flex-end;
+    }
+  }
+
+  &__nav {
+    @include m.flex-column(v.$space-sm);
+
+    @include m.respond-to(v.$bp-tablet) {
+      flex-flow: row wrap;
+      gap: v.$space-lg;
+    }
+  }
+}

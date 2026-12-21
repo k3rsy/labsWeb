@@ -1,0 +1,96 @@
+:host {
+  display: block;
+  font-family: Verdana, "Segoe UI", Arial, sans-serif;
+  color: #111111;
+}
+
+.container {
+  max-width: 960px;
+  margin: 32px auto;
+  padding: 0 20px 40px;
+}
+
+h1 {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 2px 12px;
+  background: #ffe14d;
+  border: 3px solid #111111;
+}
+
+h2,
+h3 {
+  margin: 0 0 6px;
+}
+
+.subtitle {
+  margin-top: 0;
+  color: #333333;
+}
+
+.sensor-form,
+.sensor-card {
+  padding: 18px;
+  background: #ffffff;
+  border: 3px solid #111111;
+  box-shadow: 5px 5px 0 #111111;
+}
+
+.sensor-form {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0 32px;
+}
+
+.sensor-form input {
+  padding: 10px 12px;
+  border: 2px solid #111111;
+  font: inherit;
+}
+
+.sensor-form input:focus {
+  outline: none;
+  background: #eef1ff;
+  box-shadow: 4px 4px 0 #2447ff;
+}
+
+button {
+  padding: 9px 14px;
+  font: inherit;
+  font-weight: 700;
+  color: #ffffff;
+  background: #2447ff;
+  border: 2px solid #111111;
+  cursor: pointer;
+}
+
+.sensor-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.sensor-card {
+  border-left: 12px solid #008a4b;
+}
+
+.sensor-card p {
+  margin: 6px 0;
+}
+
+.sensor-card.inactive {
+  opacity: 0.55;
+  background: #f2f4f7;
+  border-left-color: #5f6673;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.delete-button {
+  background: #c81e15;
+}

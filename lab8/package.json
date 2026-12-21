@@ -1,0 +1,15 @@
+{
+  "name": "acoustic-watch",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sass": "sass --watch scss/main.scss:css/main.css",
+    "build": "sass --no-source-map scss/main.scss:css/main.css",
+    "tsc": "tsc",
+    "tsc:watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "sass": "^2.2.0",
+    "typescript": "^7.1.2"
+  }
+}
